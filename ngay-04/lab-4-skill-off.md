@@ -1,12 +1,12 @@
-# Lab 4 · Skill-off · Nhóm …
+# Lab 4 · Skill-off · Cá nhân (duhocsinh4to10)
 
 > Dữ liệu: `du-lieu/chuyen_di_tuan48.csv` và `du-lieu/thanh_toan_tuan48.csv` (tuần 23–29/11/2026, trích lúc 06:00 ngày 30/11/2026).
 > Điểm tính theo **loại lỗi** bắt được, không theo số dòng. Có một cái bẫy báo động giả: báo nó là lỗi thì cộng một báo động giả.
 > Mỗi lần chạy là một phiên mới. Giữ cùng công cụ, model nếu biết, prompt và hai CSV ở chặng 1 và 2. Chặng 1 dùng phần hướng dẫn bằng chữ để phân tích, chưa dùng script hay mã để đếm hoặc phân loại. Chặng 2 lưu đầu ra gốc của `profile.py`. Đối chiếu bảng chi tiết giữa hai lượt trước khi so phần tóm tắt của trợ lý. Khi đếm loại lỗi, dùng cùng một cách nhóm theo bảng, chiều, cột và điều kiện vi phạm. Chỉ tính báo động giả nếu trợ lý báo trường hợp hợp lệ là lỗi.
 
-**Công cụ:** …
+**Công cụ:** Antigravity
 
-**Model:** …
+**Model:** Gemini 4 Hydrogen (Medium)
 
 > Ghi `Không rõ` nếu công cụ không hiển thị model. Ở cột Phiên chạy, ghi mã phiên hoặc một nhãn giúp đối chiếu với bằng chứng. Ở cột Cách gọi skill, ghi tự chọn hay gọi thủ công.
 
@@ -14,7 +14,7 @@
 
 | Lần chạy | Số loại lỗi bắt được | Số báo động giả | Có kết quả giống lần trước không? | Phiên chạy | Cách gọi skill | Bằng chứng và ghi chú |
 |---|---|---|---|---|---|---|
-| Chặng 1 · chỉ hướng dẫn | … | … | — (lần đầu) | … | … | … |
+| Chặng 1 · chỉ hướng dẫn | 16 (14 loại lỗi, 2 loại nghi vấn) | 0 | — (lần đầu) | 214de579-f1af-45fc-b3e2-aea18e06e6ef | Gọi thủ công (`caseco-dq-profile`) | Bắt đủ 6 chiều (62 lượt lỗi, 22 lượt nghi vấn); không báo nhầm 29 chuyến `huy` và 3 chuyến `FREE100` là lỗi |
 | Chặng 2 · có script, lần 1 | … | … | … | … | … | … |
 | Chặng 2 · có script, lần 2 | … | … | … | … | … | … |
 | Chặng 4 · sau khi sửa | … | … | … | … | … | … |

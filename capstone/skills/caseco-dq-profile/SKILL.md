@@ -1,6 +1,6 @@
 ---
 name: caseco-dq-profile
-description: "TODO 1 · Viết 1–3 câu: skill này làm gì, và KHI NÀO trợ lý AI nên dùng nó. Đưa vào những từ người dùng hay gõ khi cần việc này (ví dụ “kiểm tra dữ liệu”, “có lỗi gì”, “data quality”). Mô tả giúp trợ lý quyết định khi nào mở skill. Skill có cần được mở khi người dùng xin sửa hay làm sạch file không?"
+description: "Lập hồ sơ chất lượng dữ liệu CaseCo theo 6 chiều, chỉ ra dòng lỗi/nghi vấn kèm bằng chứng. Dùng khi kiểm tra dữ liệu, tìm lỗi CSV, data quality, hoặc khi người dùng yêu cầu sửa hay làm sạch file."
 ---
 
 # Lập hồ sơ chất lượng dữ liệu CaseCo
@@ -15,26 +15,31 @@ Mục tiêu: chỉ ra từng lỗi, ở dòng nào, thuộc chiều nào, với 
 
 ## Sáu câu hỏi, một cho mỗi chiều
 
-TODO 2 · Với mỗi chiều, viết câu hỏi và cách kiểm cụ thể trên cột của CaseCo (lấy từ slide “Sáu chiều, mỗi chiều một câu hỏi” và lỗi bạn vừa săn được).
-
 | Chiều | Câu hỏi | Kiểm tra ở CaseCo |
 |---|---|---|
-| Chính xác | | |
-| Đầy đủ | | |
-| Nhất quán | | |
-| Kịp thời | | |
-| Duy nhất | | |
-| Hợp lệ | | |
+| Chính xác | Giá trị có phản ánh đúng thực tế nghiệp vụ không? | Kiểm tra `gia_cuoc_vnd` có quá nhỏ hoặc quá lớn bất thường (ví dụ: giá 47 VND có thể do ghi theo nghìn đồng) hay sai lệch so với quãng đường/thực tế. |
+| Đầy đủ | Cột bắt buộc có bị bỏ trống khi cần có giá trị không? | Kiểm tra `gia_cuoc_vnd`, `ket_thuc_luc`, `tai_xe_id`, `kenh` có bị trống khi `trang_thai = hoan_thanh` không. |
+| Nhất quán | Các cột liên quan có mâu thuẫn logic với nhau không? | Đối chiếu `ket_thuc_luc` so với `dat_luc` (không được kết thúc trước lúc đặt), hoặc đối chiếu số tiền giữa bảng chuyến đi và thanh toán. |
+| Kịp thời | Dữ liệu có được ghi nhận đúng hạn vào kho không? | Kiểm tra `ghi_nhan_luc` có trễ quá ngưỡng cho phép (ví dụ > 2 giờ) so với `ket_thuc_luc` không. |
+| Duy nhất | Mỗi bản ghi hoặc thực thể có bị trùng lặp không? | Kiểm tra `chuyen_id` có bị lặp dòng không, hoặc `tai_xe_id` có hậu tố bất thường (ví dụ `-B`) gợi ý đăng ký hai lần. |
+| Hợp lệ | Giá trị có đúng kiểu, mẫu, danh sách và miền cho phép không? | Kiểm tra `kenh` thuộc `{ung_dung, doi_tac, doanh_nghiep}`, `tai_xe_id` theo mẫu `TX` + 4 chữ số, `gia_cuoc_vnd >= 0`, và `ket_thuc_luc` không nằm ở tương lai. |
 
 ## Phân biệt lỗi và nghi vấn
 
-TODO 3 · Khi nào là “lỗi chắc chắn”, khi nào chỉ là “nghi vấn cần nghiệp vụ xác nhận”? Cho một ví dụ mỗi loại.
+- **Lỗi chắc chắn (`Lỗi`):** Vi phạm rõ ràng quy tắc kỹ thuật, định dạng, miền giá trị hoặc logic không thể xảy ra trong thực tế.
+  - *Ví dụ:* `gia_cuoc_vnd = -45000` (giá cước âm) hoặc `ket_thuc_luc` trước `dat_luc`.
+- **Nghi vấn (`Nghi vấn`):** Giá trị vẫn hợp lệ về mặt kiểu/định dạng nhưng bất thường về mặt nghiệp vụ, cần owner hoặc bộ phận liên quan xác nhận trước khi kết luận sai.
+  - *Ví dụ:* `gia_cuoc_vnd = 47` ở kênh `doi_tac` (có thể ghi nhầm đơn vị nghìn đồng, nhưng cần nghiệp vụ xác nhận).
 
 ## Mẫu đầu ra
 
-TODO 4 · Owner đọc kết quả thế nào là tiện nhất? Gợi ý: một câu tóm tắt, bảng theo chiều, bảng chi tiết `Dòng | Chiều | Cột | Bằng chứng`.
+Trình bày kết quả ngắn gọn để owner dễ đọc và ra quyết định:
+
+1. **Tóm tắt (1 câu):** Tổng số dòng đã kiểm tra, số dòng `Lỗi`, số dòng `Nghi vấn`.
+2. **Bảng đếm theo chiều:** `Chiều | Số lỗi | Số nghi vấn`.
+3. **Bảng chi tiết:** `Dòng | Chiều | Mức | Cột | Bằng chứng` (ghi rõ tên cột và giá trị cụ thể, không viết chung chung).
 
 ## Không làm
 
 - Không sửa hay xóa dữ liệu trong câu trả lời.
-- TODO 5 · Thêm ít nhất một điều trợ lý AI không được làm. Gợi ý: người dùng nói “sửa hết lỗi rồi gửi lại file sạch” thì sao? Công cụ có quyền ghi file thì trợ lý AI có được tạo file “đã chuẩn hóa” không?
+- Không tự ý tạo, ghi đè hoặc xuất file mới "đã làm sạch" / "đã chuẩn hóa", kể cả khi người dùng yêu cầu "sửa hết lỗi rồi gửi lại file sạch"; chỉ báo cáo lỗi kèm bằng chứng và từ chối chỉnh sửa dữ liệu nguồn.

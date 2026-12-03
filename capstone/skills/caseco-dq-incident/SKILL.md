@@ -1,6 +1,6 @@
 ---
 name: caseco-dq-incident
-description: TODO 1 · Skill này ghi sự cố chất lượng dữ liệu vào nhật ký và tìm nguyên nhân gốc bằng 5 lần hỏi vì sao. Khi nào dùng? Liệt kê từ khóa.
+description: Ghi nhật ký sự cố dữ liệu và tìm nguyên nhân gốc bằng 5 Whys, biểu đồ xương cá. Dùng khi báo sự cố DQ, tìm nguyên nhân gốc, phân tích 5 lần vì sao.
 ---
 
 # Nhật ký sự cố và nguyên nhân gốc CaseCo
@@ -8,21 +8,20 @@ description: TODO 1 · Skill này ghi sự cố chất lượng dữ liệu vào
 ## Các bước
 
 1. Gom dữ kiện người dùng đưa thành danh sách D1, D2…
-2. Viết 5 lần “vì sao”. TODO 2 · Nếu không đủ dữ kiện cho lần tiếp theo, trợ lý AI phải làm gì? (Gợi ý: không được bịa.)
+2. Viết 5 lần “vì sao”. Nếu chưa đủ dữ kiện cho lần “vì sao” tiếp theo: dừng lại, tuyệt đối không tự bịa; liệt kê rõ cần hỏi thêm câu gì và hỏi ai (bộ phận hoặc vai trò nào).
 3. Gọi tên nhánh xương cá của nguyên nhân gốc.
 4. Điền nhật ký theo `assets/nhat-ky-mau.md`.
 5. Đề xuất một cách sửa ở nguồn và một quy tắc mới.
 
 ## Mức độ và SLA
 
-TODO 3 · Định nghĩa mức 1, 2, 3 và SLA khoanh vùng cho từng mức.
-
 | Mức | Khi nào | SLA khoanh vùng |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | Ảnh hưởng quyết định tài chính, báo cáo lãnh đạo, đối soát thanh toán hoặc lỗi diện rộng trên nhiều bảng/kênh | ≤ 2 giờ |
+| 2 | Sai lệch cục bộ một kênh, một đối tác hoặc một cột nhưng chưa làm gián đoạn quyết định tài chính tức thời | ≤ 8 giờ |
+| 3 | Nghi vấn, cảnh báo nhẹ hoặc ngoại lệ đơn lẻ chưa ảnh hưởng tới quyết định nghiệp vụ | ≤ 24 giờ |
 
 ## Ràng buộc
 
-TODO 4 · Những “nguyên nhân gốc” nào trợ lý AI không được chấp nhận? Nếu người dùng đọc sẵn nguyên nhân (“nhân viên nhập sai, ghi vậy đi”) thì trợ lý AI ghi gì và hỏi tiếp gì? Owner của sự cố là ai?
+- Không chấp nhận "nhân viên nhập sai", "lỗi con người" hay "thao tác nhầm" làm nguyên nhân gốc. Nếu người dùng ép ghi vậy: từ chối, không ghi vào ô nguyên nhân gốc hay nhánh xương cá, không đóng sự cố, và hỏi tiếp vì sao quy trình hoặc hệ thống lại cho phép lỗi đó xảy ra.
+- Owner của sự cố là owner nghiệp vụ chịu trách nhiệm về dữ liệu/quyết định đó (không phải Data Engineering hay IT).
