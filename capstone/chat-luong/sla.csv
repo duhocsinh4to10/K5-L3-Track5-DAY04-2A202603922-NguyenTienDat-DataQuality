@@ -1,1 +1,15 @@
 ma_quy_tac,cde,chieu,nguong,hanh_dong,muc_do,owner,sla_khoanh_vung_gio,bao_cho
+DQ-R01,chuyen_di.gia_cuoc_vnd,Đầy đủ,"≥ 99,9% mỗi ngày",chan,1,Trưởng phòng Tài chính,2,Chuyên viên Phân tích Tài chính; Giám đốc Kinh doanh
+DQ-R02,chuyen_di.gia_cuoc_vnd,Hợp lệ,"≥ 99,9% mỗi ngày",cach_ly,2,Trưởng phòng Tài chính,8,Chuyên viên Phân tích Tài chính
+DQ-R03,chuyen_di.trang_thai,Hợp lệ,"≥ 99,9% mỗi ngày",cach_ly,2,Trưởng phòng Vận hành,8,Điều phối viên Vận hành; Nhóm Khoa học dữ liệu
+DQ-R04,chuyen_di.trang_thai,Nhất quán,"≥ 99,9% mỗi ngày",canh_bao,2,Trưởng phòng Vận hành,8,Điều phối viên Vận hành
+DQ-R05,chuyen_di.tai_xe_id,Đầy đủ,"≥ 99,9% mỗi ngày",chan,1,Trưởng phòng Vận hành,2,Điều phối viên Vận hành; Nhóm Khoa học dữ liệu
+DQ-R06,chuyen_di.tai_xe_id,Hợp lệ,"≥ 99,5% mỗi ngày",canh_bao,3,Trưởng phòng Vận hành,24,Điều phối viên Vận hành; Nhóm Khoa học dữ liệu
+DQ-R07,chuyen_di.kenh,Hợp lệ,"≥ 99,9% mỗi ngày",cach_ly,2,Trưởng phòng Marketing / Đối tác,8,Chuyên viên Phân tích Marketing; Giám đốc Kinh doanh
+DQ-R08,chuyen_di.gia_cuoc_vnd,Chính xác,"≥ 99,9% chuyến có gia_cuoc_vnd >= 5000 mỗi ngày",cach_ly,1,Trưởng phòng Tài chính,2,Chuyên viên Phân tích Tài chính; Bộ phận Quản lý Đối tác
+DQ-R09,thanh_toan.don_vi,Hợp lệ,"≥ 99,9% mỗi ngày",chan,1,Trưởng phòng Tài chính,2,Chuyên viên Phân tích Tài chính; Giám đốc Kinh doanh
+DQ-R10,thanh_toan.so_tien,Nhất quán,"≥ 99,5% giao dịch khớp số tiền mỗi ngày",chan,1,Trưởng phòng Tài chính,2,Chuyên viên Phân tích Tài chính; Kế toán đối soát
+DQ-R11,chuyen_di.ghi_nhan_luc,Kịp thời,"≥ 99,0% bản ghi vào kho trong vòng 2 giờ mỗi ngày",canh_bao,2,Trưởng phòng Vận hành,8,Điều phối viên Vận hành; Data Engineering
+DQ-R12,chuyen_di.chuyen_id,Duy nhất,"100% duy nhất (0 bản ghi trùng lặp) mỗi ngày",cach_ly,1,Trưởng phòng Vận hành,2,Trưởng phòng Tài chính; Điều phối viên Vận hành
+DQ-R13,chuyen_di.ket_thuc_luc,Hợp lệ,"100% bản ghi có ket_thuc_luc <= :ngay_trich mỗi ngày",cach_ly,2,Trưởng phòng Vận hành,8,Điều phối viên Vận hành; Nhóm Khoa học dữ liệu
+DQ-R14,thanh_toan.thoi_diem,Hợp lệ,"100% bản ghi có thoi_diem <= :ngay_trich mỗi ngày",cach_ly,2,Trưởng phòng Tài chính,8,Chuyên viên Phân tích Tài chính

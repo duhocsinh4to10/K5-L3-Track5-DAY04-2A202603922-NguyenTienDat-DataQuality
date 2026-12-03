@@ -7,3 +7,7 @@
 | chuyen_di.trang_thai | Trưởng phòng Vận hành | Điều phối viên Vận hành | Data Engineering |
 | chuyen_di.tai_xe_id | Trưởng phòng Vận hành | Điều phối viên Vận hành | Data Engineering |
 | chuyen_di.kenh | Trưởng phòng Marketing / Đối tác | Chuyên viên Phân tích Marketing | Data Engineering |
+| chuyen_di.ghi_nhan_luc | Trưởng phòng Vận hành | Điều phối viên Vận hành | Data Engineering |
+| chuyen_di.chuyen_id | Trưởng phòng Vận hành | Điều phối viên Vận hành | Data Engineering |
+| chuyen_di.ket_thuc_luc | Trưởng phòng Vận hành | Điều phối viên Vận hành | Data Engineering |
+| thanh_toan.thoi_diem | Trưởng phòng Tài chính | Chuyên viên Phân tích Tài chính | Data Engineering |
